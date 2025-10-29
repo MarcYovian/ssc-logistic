@@ -44,7 +44,10 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+        $data = ['email' => $request->email, 'password' => $request->password];
+        // dd(Auth::attempt($data));
+        if (Auth::attempt($data)) {
+            dd("hal");
             if (auth()->user()->role_id === 1 || auth()->user()->id === 2) {
                 User::where('id', auth()->user()->id)->update(['status' => 1]);
                 $this->saveUserLoginLog(auth()->user()->id, $request->getClientIp());
